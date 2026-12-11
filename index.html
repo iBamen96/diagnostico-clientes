@@ -376,14 +376,12 @@
 </main>
 </div>
 
-<div class="done-screen" id="doneScreen">
-  <!-- El resultado se inyectará aquí -->
-</div>
+<div class="done-screen" id="doneScreen"></div>
 
 <script>
-  // ─── CONFIGURA AQUÍ TU URL DE GOOGLE APPS SCRIPT ───
+  // ─── CONFIGURACIÓN ───
   const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbzsbnChAsXXwY7oGtfDqI1WnU8940OletgdP-cDrVRTq09uXvpz6RpeD-qVsvXfqohIgA/exec";
-  const MI_TELEFONO_WPP = "573000000000"; // Reemplaza con tu número
+  const MI_TELEFONO_WPP = "573007723820";
 
   // running timecode ticker, purely atmospheric
   let frame = 0;
@@ -460,12 +458,6 @@
     });
     data.fecha = new Date().toISOString();
 
-    if(ENDPOINT_URL.includes('PEGA_AQUI')){
-      statusMsg.textContent = 'Falta configurar la URL de Google Apps Script en el código.';
-      statusMsg.className = 'status show err';
-      return;
-    }
-
     submitBtn.disabled = true;
     submitBtn.textContent = 'Calculando tu plan...';
     statusMsg.className = 'status';
@@ -511,11 +503,11 @@
 
       // Generar mensaje para WhatsApp
       const textoWhatsApp = encodeURIComponent(
-        `¡Hola Cristian! Acabo de completar mi diagnóstico en la web.\n\n` +
+        `¡Hola Cristian! Acabo de completar mi diagnóstico en la web (${data.nombre}).\n\n` +
         `Quiero revisar mi plan sugerido:\n` +
-        `*Plan:* ${planNombre}\n` +
-        `*Horas est.:* ${horasTotales} h\n` +
-        `*Inversión est.:* ${fmtCop}\n\n` +
+        `• *Plan:* ${planNombre}\n` +
+        `• *Horas est.:* ${horasTotales} h\n` +
+        `• *Inversión est.:* ${fmtCop}\n\n` +
         `Quedo atento para agendar la sesión.`
       );
       
@@ -524,7 +516,7 @@
       // Renderizar pantalla final
       const doneScreen = document.getElementById('doneScreen');
       doneScreen.innerHTML = `
-        <div class="eyebrow" style="text-align:left; margin-bottom: 24px;">iagnóstico completado</div>
+        <div class="eyebrow" style="text-align:left; margin-bottom: 24px;">Diagnóstico completado</div>
         <h2>Tu plan de rodaje</h2>
         <p>He analizado tu situación. Para los desafíos que atraviesas, esta es la estructura técnica recomendada para asegurar resultados:</p>
         
@@ -560,10 +552,4 @@
       statusMsg.textContent = 'No se pudo procesar. Revisa tu conexión e inténtalo de nuevo.';
       statusMsg.className = 'status show err';
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Enviar diagnóstico';
-    }
-  });
-</script>
-
-</body>
-</html>
+      submitBtn.textConten
