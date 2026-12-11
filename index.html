@@ -228,8 +228,7 @@
     display:none;
     max-width: 900px;
     margin: 0 auto;
-    padding: 140px 48px;
-    text-align:center;
+    padding: 100px 48px;
   }
   .done-screen.show{ display:block; }
   .done-screen h2{
@@ -238,9 +237,9 @@
     font-size: 54px;
     text-transform: uppercase;
     color: var(--teal);
-    margin-bottom: 18px;
+    margin-bottom: 8px;
   }
-  .done-screen p{ color: var(--muted); font-size: 16px; max-width: 460px; margin: 0 auto; line-height:1.6; }
+  .done-screen p{ color: var(--muted); font-size: 16px; max-width: 480px; line-height:1.6; margin-bottom: 32px; }
 
   #formScreen.hide{ display:none; }
 </style>
@@ -363,14 +362,14 @@
         </div>
         <div class="field">
           <label>¿Hay una fecha límite o evento clave?</label>
-          <input type="text" name="plazo" placeholder="Ej: lanzamiento el 15 de octubre, sin fecha fija...">
+          <input type="text" name="plazo" placeholder="Ej: lanzamiento este mes, sin fecha fija...">
         </div>
       </div>
     </section>
 
     <div class="submit-wrap">
       <button type="submit" id="submitBtn">Enviar diagnóstico</button>
-      <p class="submit-note">Recibirás una confirmación y te contactaré personalmente para agendar la siguiente conversación.</p>
+      <p class="submit-note">Recibirás una confirmación y tu plan sugerido al instante.</p>
     </div>
     <div class="status" id="statusMsg"></div>
   </form>
@@ -378,14 +377,13 @@
 </div>
 
 <div class="done-screen" id="doneScreen">
-  <div class="eyebrow" style="text-align:center;">Corte — hasta aquí</div>
-  <h2>Recibido.</h2>
-  <p>Ya tengo lo que necesito para pensar tu propuesta. Te escribo pronto a través de los datos que dejaste.</p>
+  <!-- El resultado se inyectará aquí -->
 </div>
 
 <script>
   // ─── CONFIGURA AQUÍ TU URL DE GOOGLE APPS SCRIPT ───
-  const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxYGb4MnaV7ECuPEUEhSDJHxdyI4chMhYnjMBVrKpegS-IV3MnADbTO0kdyCqAUSuI_/exec";
+  const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbzsbnChAsXXwY7oGtfDqI1WnU8940OletgdP-cDrVRTq09uXvpz6RpeD-qVsvXfqohIgA/exec";
+  const MI_TELEFONO_WPP = "573000000000"; // Reemplaza con tu número
 
   // running timecode ticker, purely atmospheric
   let frame = 0;
@@ -439,7 +437,6 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // validate required chip groups
     let valid = true;
     document.querySelectorAll('.chips[data-required="true"]').forEach(group => {
       if(!group.dataset.value){
@@ -464,13 +461,13 @@
     data.fecha = new Date().toISOString();
 
     if(ENDPOINT_URL.includes('PEGA_AQUI')){
-      statusMsg.textContent = 'Falta configurar la URL de Google Apps Script en el código (ver instrucciones).';
+      statusMsg.textContent = 'Falta configurar la URL de Google Apps Script en el código.';
       statusMsg.className = 'status show err';
       return;
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando...';
+    submitBtn.textContent = 'Calculando tu plan...';
     statusMsg.className = 'status';
 
     try{
@@ -480,11 +477,87 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data)
       });
+      
+      // ─── CÁLCULO ESTRATÉGICO DEL PLAN (LOCAL) ───
+      const obj = data.objetivo || '';
+      let multiplicador = 1.35; // Complejidad Media por defecto
+      let horasBase = 90;
+      let planNombre = 'Plan Comunicacional Base';
+
+      if (obj.includes('Vender más')) {
+        multiplicador = 1.75; // Complejidad Alta
+        horasBase = 150;
+        planNombre = 'Plan de Conversión & Ventas (Prod + Post)';
+      } else if (obj.includes('Lanzamiento')) {
+        multiplicador = 1.75;
+        horasBase = 220;
+        planNombre = 'Estrategia 360° de Lanzamiento';
+      } else if (obj.includes('Posicionamiento')) {
+        horasBase = 120;
+        planNombre = 'Plan de Posicionamiento & Marca';
+      } else if (obj.includes('Otro')) {
+        multiplicador = 1.75;
+      }
+
+      const tarifaComercial = 33941;
+      const horasTotales = Math.round(horasBase * multiplicador);
+      const inversionEstimada = Math.round(horasTotales * tarifaComercial);
+
+      const fmtCop = new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        maximumFractionDigits: 0
+      }).format(inversionEstimada);
+
+      // Generar mensaje para WhatsApp
+      const textoWhatsApp = encodeURIComponent(
+        `¡Hola Cristian! Acabo de completar mi diagnóstico en la web.\n\n` +
+        `Quiero revisar mi plan sugerido:\n` +
+        `*Plan:* ${planNombre}\n` +
+        `*Horas est.:* ${horasTotales} h\n` +
+        `*Inversión est.:* ${fmtCop}\n\n` +
+        `Quedo atento para agendar la sesión.`
+      );
+      
+      const waUrl = `https://wa.me/${MI_TELEFONO_WPP}?text=${textoWhatsApp}`;
+
+      // Renderizar pantalla final
+      const doneScreen = document.getElementById('doneScreen');
+      doneScreen.innerHTML = `
+        <div class="eyebrow" style="text-align:left; margin-bottom: 24px;">iagnóstico completado</div>
+        <h2>Tu plan de rodaje</h2>
+        <p>He analizado tu situación. Para los desafíos que atraviesas, esta es la estructura técnica recomendada para asegurar resultados:</p>
+        
+        <div style="background: var(--bg-panel); border: 1px solid var(--line); border-radius: 6px; padding: 28px; text-align: left; max-width: 480px; margin-bottom: 36px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--teal); text-transform: uppercase;">Módulos sugeridos</div>
+          <div style="font-size: 20px; font-weight: 600; color: var(--cream); margin: 8px 0 20px;">${planNombre}</div>
+          
+          <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; font-size: 14px;">
+            <span style="color: var(--muted);">Horas de ejecución est.:</span>
+            <strong style="color: var(--cream);">${horasTotales} horas</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-top: 12px; font-size: 14px;">
+            <span style="color: var(--muted);">Inversión estimada:</span>
+            <strong style="color: var(--amber); font-size: 18px;">${fmtCop}</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
+          <a href="${waUrl}" target="_blank" style="display: inline-block; background: var(--amber); color: #0e1013; font-family: 'IBM Plex Mono', monospace; font-size: 14px; text-transform: uppercase; font-weight: 600; padding: 16px 30px; border-radius: 4px; text-decoration: none; letter-spacing: 0.06em;">
+            Consultar por WhatsApp
+          </a>
+          <button onclick="window.location.reload()" style="background: transparent; border: 1px solid var(--line); color: var(--muted); font-size: 13px; text-decoration: underline; padding: 12px; cursor: pointer;">
+            Volver a empezar
+          </button>
+        </div>
+      `;
+
       document.getElementById('formScreen').classList.add('hide');
-      document.getElementById('doneScreen').classList.add('show');
-      window.scrollTo(0,0);
+      doneScreen.classList.add('show');
+      window.scrollTo(0, 0);
+
     } catch(err){
-      statusMsg.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';
+      statusMsg.textContent = 'No se pudo procesar. Revisa tu conexión e inténtalo de nuevo.';
       statusMsg.className = 'status show err';
       submitBtn.disabled = false;
       submitBtn.textContent = 'Enviar diagnóstico';
