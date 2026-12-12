@@ -21,145 +21,275 @@
     --teal-dim: rgba(20, 184, 166, 0.14);
     --danger: #ef4444;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
     line-height: 1.6;
     min-height: 100vh;
-    overflow-x: hidden;
   }
-
-  /* Film grain overlay */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 50;
-    opacity: 0.03;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* Timecode HUD */
   .tc-badge {
-    position: fixed;
-    top: 20px;
-    right: 24px;
-    z-index: 40;
-    background: rgba(20, 22, 27, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 6px 12px;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    position: fixed; top: 20px; right: 24px; z-index: 40;
+    background: rgba(20, 22, 27, 0.9);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 12px; font-family: 'Space Mono', monospace;
+    font-size: 12px; letter-spacing: 0.08em; color: var(--muted);
   }
   .tc-badge span { color: var(--amber); font-weight: 700; }
-
-  .container {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 72px 24px 110px;
-  }
-
-  /* Header */
+  .container { max-width: 780px; margin: 0 auto; padding: 72px 24px 110px; }
   .brand-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 16px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 16px;
   }
   .rec-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ef4444;
-    box-shadow: 0 0 10px #ef4444;
-    animation: pulse 1.6s infinite;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #ef4444; box-shadow: 0 0 10px #ef4444;
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
   h1 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(42px, 7vw, 66px);
-    line-height: 0.98;
-    letter-spacing: 0.02em;
-    margin-bottom: 18px;
+    font-size: clamp(42px, 7vw, 66px); line-height: 0.98;
+    letter-spacing: 0.02em; margin-bottom: 18px;
   }
-  h1 em {
-    font-style: normal;
-    color: var(--amber);
-  }
-
-  .subtitle {
-    color: var(--muted);
-    font-size: 16px;
-    max-width: 620px;
-    margin-bottom: 48px;
-  }
-
-  /* Scene blocks */
-  .scene {
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
-  }
-
-  .scene-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 28px;
-  }
+  h1 em { font-style: normal; color: var(--amber); }
+  .subtitle { color: var(--muted); font-size: 16px; max-width: 620px; margin-bottom: 48px; }
+  .scene { padding: 40px 0; border-top: 1px solid var(--border); }
+  .scene-header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
   .scene-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--amber);
-    background: var(--amber-dim);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    padding: 4px 10px;
-    border-radius: 4px;
+    font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; color: var(--amber); background: var(--amber-dim);
+    border: 1px solid rgba(245, 158, 11, 0.35); padding: 4px 10px; border-radius: 4px;
   }
-  .scene-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    letter-spacing: 0.03em;
-  }
-
-  /* Form fields */
-  .row2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  @media (max-width: 640px) {
-    .row2 { grid-template-columns: 1fr; }
-    .tc-badge { top: 12px; right: 12px; font-size: 11px; padding: 4px 9px; }
-  }
-
-  .field {
-    margin-bottom: 22px;
-  }
+  .scene-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.03em; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 22px; }
   label {
-    display: block;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    display: block; font-family: 'Space Mono', monospace; font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: #cbd5e1; margin-bottom: 9px;
+  }
+  .req { color: var(--danger); margin-left: 3px; }
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 13px 15px; color: var(--text);
+    font-family: inherit; font-size: 14.5px;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--amber); background: var(--surface-2);
+  }
+  textarea { min-height: 105px; resize: vertical; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    background: var(--surface); border: 1px solid var(--border); color: #cbd5e1;
+    padding: 9px 16px; border-radius: 999px; font-size: 13.5px; cursor: pointer; user-select: none;
+  }
+  .chip.active { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); font-weight: 600; }
+  .chip.active.teal { background: var(--teal-dim); border-color: var(--teal); color: var(--teal); }
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .hidden { display: none !important; }
+  .submit-bar { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
+  .btn-submit {
+    width: 100%; background: var(--amber); color: #0c0d10; border: none; border-radius: 8px;
+    padding: 16px 28px; font-family: 'Space Mono', monospace; font-size: 14px;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+  }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  .error-msg {
+    color: #fca5a5; background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35); padding: 12px 15px; border-radius: 8px; font-size: 13.5px;
+  }
+  .success-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 44px 32px; text-align: center; margin-top: 24px;
+  }
+  .success-badge {
+    display: inline-block; font-family: 'Space Mono', monospace; font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal);
+    background: var(--teal-dim); border: 1px solid rgba(20, 184, 166, 0.35);
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .success-card h2 { font-family: 'Bebas Neue', sans-serif; font-size: 40px; margin-bottom: 12px; }
+  .success-card p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; font-size: 15px; }
+  .btn-calendar {
+    display: inline-block; background: var(--amber); color: #0c0d10; text-decoration: none;
+    font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 15px 28px; border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="tc-badge">TC <span id="tcCounter">00:00:00:00</span></div>
+
+<div class="container">
+  <header>
+    <div class="brand-tag"><span class="rec-dot"></span> IBAMEN · DIAGNÓSTICO DE PRODUCCIÓN</div>
+    <h1>CUÉNTAME EL CONTEXTO DE TU <em>PROYECTO</em></h1>
+    <p class="subtitle">Antes de hablar de cámaras, formatos o propuestas, necesito entender dónde está tu marca hoy y qué quieres lograr. Tómate 3 minutos para responder con total honestidad.</p>
+  </header>
+
+  <form id="diagForm" novalidate>
+    <section class="scene">
+      <div class="scene-header"><span class="scene-tag">ESC. 01</span><h2 class="scene-title">IDENTIFICACIÓN</h2></div>
+      <div class="row2">
+        <div class="field"><label>Tu nombre o marca <span class="req">*</span></label><input type="text" name="nombre" placeholder="Ej. Camila / Estudio Aura" required></div>
+        <div class="field"><label>Correo electrónico <span class="req">*</span></label><input type="email" name="correo" placeholder="tucorreo@ejemplo.com" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>WhatsApp / teléfono</label><input type="tel" name="telefono" placeholder="+57 300 000 0000"></div>
+        <div class="field">
+          <label>¿Cómo te describes? <span class="req">*</span></label>
+          <div class="chips" data-name="tipo">
+            <div class="chip" data-value="Marca personal">Marca personal</div>
+            <div class="chip" data-value="Empresa / Negocio">Empresa / Negocio</div>
+            <div class="chip" data-value="Emprendimiento">Emprendimiento</div>
+            <div class="chip" data-value="Artista / Creador">Artista / Creador</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene">
+      <div class="scene-header"><span class="scene-tag">ESC. 02</span><h2 class="scene-title">EL PUNTO DE PARTIDA</h2></div>
+      <div class="field"><label>¿A qué se dedican y qué venden o hacen exactamente? <span class="req">*</span></label><textarea name="dedican" placeholder="Explícalo como se lo contarías a alguien en un café..." required></textarea></div>
+      <div class="field"><label>¿Qué problema o freno sientes hoy con tu comunicación visual? <span class="req">*</span></label><textarea name="dolor" placeholder="Ej. No transmitimos el nivel real de nuestro trabajo..." required></textarea></div>
+      <div class="field"><label>¿Qué has intentado antes y qué resultado te dio?</label><textarea name="intentado" placeholder="Grabar con celular, contratar freelancers, nada aún..."></textarea></div>
+    </section>
+
+    <section class="scene">
+      <div class="scene-header"><span class="scene-tag">ESC. 03</span><h2 class="scene-title">AUDIENCIA Y DIFERENCIAL</h2></div>
+      <div class="field"><label>¿Cómo describirías a tu cliente o audiencia ideal?</label><textarea name="audiencia" placeholder="Edad, intereses, dónde los encuentras..."></textarea></div>
+      <div class="field"><label>¿Qué te hace diferente frente a tu competencia?</label><textarea name="diferencial" placeholder="Lo que dirías si alguien te pregunta por qué elegirte a ti"></textarea></div>
+    </section>
+
+    <section class="scene">
+      <div class="scene-header"><span class="scene-tag">ESC. 04</span><h2 class="scene-title">EL OBJETIVO</h2></div>
+      <div class="field">
+        <label>¿Qué buscas lograr con este proyecto? <span class="req">*</span></label>
+        <div class="chips" data-name="objetivos" data-multi="true" data-teal="true">
+          <div class="chip" data-value="Vender más">Vender más</div>
+          <div class="chip" data-value="Reconocimiento de marca">Reconocimiento de marca</div>
+          <div class="chip" data-value="Posicionamiento en redes">Posicionamiento en redes</div>
+          <div class="chip" data-value="Lanzamiento de producto">Lanzamiento de producto</div>
+          <div class="chip" data-value="Otro" id="chipOtro">Otro</div>
+        </div>
+        <p class="hint">Puedes marcar más de una.</p>
+      </div>
+      <div class="field hidden" id="fieldOtro"><label>Cuéntame cuál es ese otro objetivo</label><input type="text" name="objetivo_otro" placeholder="Describe brevemente qué quieres lograr"></div>
+      <div class="field"><label>Referencias visuales (perfiles, videos o marcas que te gusten)</label><input type="text" name="referencias" placeholder="Links o nombres separados por coma"></div>
+      <div class="row2">
+        <div class="field">
+          <label>Rango de presupuesto estimado</label>
+          <select name="presupuesto">
+            <option value="Prefiero conversarlo">Prefiero conversarlo</option>
+            <option value="Menos de $1.5M COP">Menos de $1.5M COP</option>
+            <option value="$1.5M – $3M COP">$1.5M – $3M COP</option>
+            <option value="$3M – $6M COP">$3M – $6M COP</option>
+            <option value="Más de $6M COP">Más de $6M COP</option>
+          </select>
+        </div>
+        <div class="field"><label>¿Hay una fecha límite o evento clave?</label><input type="text" name="plazo" placeholder="Ej. Lanzamiento en 3 semanas, sin afán..."></div>
+      </div>
+      <div class="submit-bar">
+        <div id="errorBox" class="error-msg hidden"></div>
+        <button type="submit" class="btn-submit" id="submitBtn">Enviar contexto</button>
+      </div>
+    </section>
+  </form>
+
+  <div id="successView" class="success-card hidden">
+    <div class="success-badge">CONTEXTO RECIBIDO</div>
+    <h2>¡GRACIAS POR COMPARTIR TU VISIÓN!</h2>
+    <p>Ya recibí tus respuestas y las revisaré a detalle antes de vernos. El siguiente paso es reservar tu <strong>Sesión de Estrategia Audiovisual</strong> (disponible a partir de 7 días para analizar tu caso con calma).</p>
+    <a href="https://calendar.app.google/9sFCRQT9Ssa1YSKo9" target="_blank" rel="noopener" class="btn-calendar">Agendar Sesión de Estrategia</a>
+  </div>
+</div>
+
+<script>
+const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbydiMx0mzZD7jtWZEbRAMH3nlu5lhTDc_phLTssMLYM2aG9R93EvamubZ91vrGZD2nU/exec";
+
+let frame = 0;
+setInterval(() => {
+  frame++;
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('tcCounter').textContent =
+    `${pad(Math.floor(frame / 86400))}:${pad(Math.floor(frame / 1440) % 60)}:${pad(Math.floor(frame / 24) % 60)}:${pad(frame % 24)}`;
+}, 1000 / 24);
+
+document.querySelectorAll('.chips').forEach(group => {
+  group.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    if (group.dataset.multi) {
+      chip.classList.toggle('active');
+      if (group.dataset.teal) chip.classList.toggle('teal', chip.classList.contains('active'));
+    } else {
+      group.querySelectorAll('.chip').forEach(c => c.classList.remove('active', 'teal'));
+      chip.classList.add('active');
+    }
+    if (chip.id === 'chipOtro') {
+      document.getElementById('fieldOtro').classList.toggle('hidden', !chip.classList.contains('active'));
+    }
+  });
+});
+
+const form = document.getElementById('diagForm');
+const errorBox = document.getElementById('errorBox');
+const submitBtn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errorBox.classList.add('hidden');
+  const nombre = form.nombre.value.trim();
+  const correo = form.correo.value.trim();
+  const tipoChip = document.querySelector('.chips[data-name="tipo"] .chip.active');
+  const dedican = form.dedican.value.trim();
+  const dolor = form.dolor.value.trim();
+  const objetivosChips = Array.from(document.querySelectorAll('.chips[data-name="objetivos"] .chip.active'));
+
+  if (!nombre || !correo || !correo.includes('@') || !tipoChip || !dedican || !dolor || objetivosChips.length === 0) {
+    errorBox.textContent = 'Por favor completa todos los campos obligatorios marcados con * antes de enviar.';
+    errorBox.classList.remove('hidden');
+    return;
+  }
+
+  const payload = {
+    nombre, correo,
+    telefono: form.telefono.value.trim(),
+    tipo: tipoChip.dataset.value,
+    dedican, dolor,
+    intentado: form.intentado.value.trim(),
+    audiencia: form.audiencia.value.trim(),
+    diferencial: form.diferencial.value.trim(),
+    objetivos: objetivosChips.map(c => c.dataset.value),
+    objetivo_otro: form.objetivo_otro.value.trim(),
+    referencias: form.referencias.value.trim(),
+    presupuesto: form.presupuesto.value,
+    plazo: form.plazo.value.trim()
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Enviando contexto...';
+
+  try {
+    await fetch(ENDPOINT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    form.classList.add('hidden');
+    document.getElementById('successView').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    errorBox.textContent = 'Ocurrió un problema de conexión al enviar. Intenta nuevamente en unos segundos.';
+    errorBox.classList.remove('hidden');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Enviar contexto';
+  }
+});
+</script>
+</body>
+</html>
